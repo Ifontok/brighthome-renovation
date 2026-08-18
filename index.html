@@ -98,6 +98,7 @@
       text-decoration: none;
       font-weight: bold;
       transition: .3s;
+      border: none;
     }
 
     .btn:hover {
@@ -247,9 +248,13 @@
 
     .booking-form button {
       width: 100%;
-      border: none;
       cursor: pointer;
       font-size: 16px;
+    }
+
+    .booking-form button:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
     }
 
     .testimonial-grid {
@@ -346,49 +351,37 @@
       <div class="card">
         <div class="icon">🍳</div>
         <h3>Kitchen Renovation</h3>
-        <p>
-          Modern and functional kitchen spaces designed for your everyday needs.
-        </p>
+        <p>Modern and functional kitchen spaces designed for your everyday needs.</p>
       </div>
 
       <div class="card">
         <div class="icon">🚿</div>
         <h3>Bathroom Renovation</h3>
-        <p>
-          Beautiful and practical bathroom renovations built with quality materials.
-        </p>
+        <p>Beautiful and practical bathroom renovations built with quality materials.</p>
       </div>
 
       <div class="card">
         <div class="icon">🏠</div>
         <h3>Home Renovation</h3>
-        <p>
-          Complete renovation solutions to improve your home's comfort and style.
-        </p>
+        <p>Complete renovation solutions to improve your home's comfort and style.</p>
       </div>
 
       <div class="card">
         <div class="icon">🧱</div>
         <h3>Construction</h3>
-        <p>
-          Reliable construction services for residential improvement projects.
-        </p>
+        <p>Reliable construction services for residential improvement projects.</p>
       </div>
 
       <div class="card">
         <div class="icon">📐</div>
         <h3>Space Planning</h3>
-        <p>
-          Smart layouts and planning to make the most of your available space.
-        </p>
+        <p>Smart layouts and planning to make the most of your available space.</p>
       </div>
 
       <div class="card">
         <div class="icon">✨</div>
         <h3>Interior Improvements</h3>
-        <p>
-          Finishing touches that bring a fresh and modern feel to your home.
-        </p>
+        <p>Finishing touches that bring a fresh and modern feel to your home.</p>
       </div>
 
     </div>
@@ -454,26 +447,17 @@
     <div class="testimonial-grid">
 
       <div class="testimonial">
-        <p>
-          “BrightHome made the renovation process simple and easy to understand.
-          We love how our kitchen turned out.”
-        </p>
+        <p>“BrightHome made the renovation process simple and easy to understand. We love how our kitchen turned out.”</p>
         <strong>— Maria S.</strong>
       </div>
 
       <div class="testimonial">
-        <p>
-          “The team was professional, responsive, and paid attention to the
-          details we cared about.”
-        </p>
+        <p>“The team was professional, responsive, and paid attention to the details we cared about.”</p>
         <strong>— Daniel R.</strong>
       </div>
 
       <div class="testimonial">
-        <p>
-          “From the first consultation to the final result, the experience was
-          smooth and organized.”
-        </p>
+        <p>“From the first consultation to the final result, the experience was smooth and organized.”</p>
         <strong>— Angela M.</strong>
       </div>
 
@@ -491,6 +475,7 @@
       Our team will get back to you to confirm your appointment.
     </p>
 
+    <!-- IMPORTANT: This form ID must stay as bookingForm -->
     <form class="booking-form" id="bookingForm">
 
       <div class="form-group">
@@ -545,7 +530,9 @@
         <textarea id="details" name="details" placeholder="Briefly describe your project..." required></textarea>
       </div>
 
-      <button type="submit" class="btn">Request Consultation</button>
+      <button type="submit" class="btn" id="submitButton">
+        Request Consultation
+      </button>
 
     </form>
 
@@ -571,53 +558,51 @@
   <p>© 2026 BrightHome Renovation Services. Mock Portfolio Project.</p>
 </footer>
 
-</body>    </form>
-  </div>
-</section>
 
-<section class="contact" id="contact">
-  ...
-</section>
-
-<footer>
-  ...
-</footer>
-
-<script>
-  // our booking JavaScript goes here
-</script>
+<!-- BOOKING FORM CONNECTION -->
 <script>
   const bookingForm = document.getElementById("bookingForm");
 
+  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx70bG4I7cCERU6bL09-NOVRpntxpL0Fxxe2X8-XLXYgYEKpLpraLHeMe8tHkkyN13e/exec";
+
   bookingForm.addEventListener("submit", async function(event) {
+
     event.preventDefault();
 
-    const submitButton = bookingForm.querySelector("button");
+    const submitButton = document.getElementById("submitButton");
+
     submitButton.disabled = true;
     submitButton.textContent = "Sending...";
 
     const formData = new FormData(bookingForm);
 
     try {
-      await fetch("https://script.google.com/macros/s/AKfycbx70bG4I7cCERU6bL09-NOVRpntxpL0Fxxe2X8-XLXYgYEKpLpraLHeMe8tHkkyN13e/exec", {
+
+      await fetch(WEB_APP_URL, {
         method: "POST",
         body: formData,
         mode: "no-cors"
       });
 
       alert("Thank you! Your consultation request has been submitted.");
+
       bookingForm.reset();
 
     } catch (error) {
-      alert("Something went wrong. Please try again.");
+
       console.error(error);
 
+      alert("Something went wrong. Please try again.");
+
     } finally {
+
       submitButton.disabled = false;
       submitButton.textContent = "Request Consultation";
+
     }
+
   });
 </script>
+
 </body>
-</html>
 </html>
