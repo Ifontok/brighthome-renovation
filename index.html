@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrightHome Renovation Services</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #222;
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.96);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    nav {
+      max-width: 1150px;
+      margin: auto;
+      padding: 18px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #9a5b25;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: #9a5b25;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(rgba(0,0,0,.58), rgba(0,0,0,.58)),
+        url("https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=80")
+        center/cover;
+      color: white;
+      padding: 120px 25px 70px;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      font-size: 20px;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #b56a2c;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: #8f4f20;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 85px 25px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #666;
+    }
+
+    .services {
+      background: #f7f5f2;
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,.07);
+      text-align: center;
+    }
+
+    .card .icon {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #666;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .why-item h3 {
+      margin: 12px 0 8px;
+    }
+
+    .why-item p {
+      color: #666;
+    }
+
+    .projects {
+      background: #f7f5f2;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .project-grid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .booking {
+      background: #292929;
+      color: white;
+    }
+
+    .booking-box {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .booking-box h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .booking-box p {
+      color: #ddd;
+      margin-bottom: 30px;
+    }
+
+    .booking-form {
+      background: white;
+      color: #222;
+      padding: 35px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 15px;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .booking-form button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .testimonial {
+      background: #f7f5f2;
+      padding: 25px;
+      border-radius: 8px;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      margin: 8px 0;
+    }
+
+    footer {
+      background: #181818;
+      color: #aaa;
+      text-align: center;
+      padding: 25px;
+    }
+
+    @media (max-width: 800px) {
+      nav ul {
+        display: none;
+      }
+
+      .service-grid,
+      .why-grid,
+      .project-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <div class="logo">BrightHome</div>
+
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#booking">Book Consultation</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>Transform Your House Into Your Dream Home</h1>
+
+    <p>
+      Professional renovation and construction services designed
+      around your vision, your space, and your lifestyle.
+    </p>
+
+    <a href="#booking" class="btn">Book a Free Consultation</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Our Services</h2>
+      <p>Quality renovation solutions for every part of your home.</p>
+    </div>
+
+    <div class="service-grid">
+
+      <div class="card">
+        <div class="icon">🍳</div>
+        <h3>Kitchen Renovation</h3>
+        <p>
+          Modern and functional kitchen spaces designed for your everyday needs.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🚿</div>
+        <h3>Bathroom Renovation</h3>
+        <p>
+          Beautiful and practical bathroom renovations built with quality materials.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🏠</div>
+        <h3>Home Renovation</h3>
+        <p>
+          Complete renovation solutions to improve your home's comfort and style.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">🧱</div>
+        <h3>Construction</h3>
+        <p>
+          Reliable construction services for residential improvement projects.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">📐</div>
+        <h3>Space Planning</h3>
+        <p>
+          Smart layouts and planning to make the most of your available space.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="icon">✨</div>
+        <h3>Interior Improvements</h3>
+        <p>
+          Finishing touches that bring a fresh and modern feel to your home.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Why Choose BrightHome?</h2>
+      <p>We focus on quality, communication, and customer satisfaction.</p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-item">
+        <div class="icon">⭐</div>
+        <h3>Quality Work</h3>
+        <p>We focus on delivering reliable and carefully finished work.</p>
+      </div>
+
+      <div class="why-item">
+        <div class="icon">🤝</div>
+        <h3>Clear Communication</h3>
+        <p>We keep clients informed throughout the renovation process.</p>
+      </div>
+
+      <div class="why-item">
+        <div class="icon">💡</div>
+        <h3>Practical Solutions</h3>
+        <p>We create solutions that balance design, functionality, and budget.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="projects" id="projects">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Recent Projects</h2>
+      <p>A glimpse of the spaces we help transform.</p>
+    </div>
+
+    <div class="project-grid">
+      <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=900&q=80" alt="Modern living room">
+      <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" alt="Modern interior">
+      <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80" alt="Modern kitchen">
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="container">
+
+    <div class="section-title">
+      <h2>What Our Clients Say</h2>
+    </div>
+
+    <div class="testimonial-grid">
+
+      <div class="testimonial">
+        <p>
+          “BrightHome made the renovation process simple and easy to understand.
+          We love how our kitchen turned out.”
+        </p>
+        <strong>— Maria S.</strong>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “The team was professional, responsive, and paid attention to the
+          details we cared about.”
+        </p>
+        <strong>— Daniel R.</strong>
+      </div>
+
+      <div class="testimonial">
+        <p>
+          “From the first consultation to the final result, the experience was
+          smooth and organized.”
+        </p>
+        <strong>— Angela M.</strong>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-box">
+
+    <h2>Book a Free Consultation</h2>
+
+    <p>
+      Tell us about your project and choose your preferred consultation details.
+      Our team will get back to you to confirm your appointment.
+    </p>
+
+    <form class="booking-form" action="#" method="POST">
+
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" name="phone" placeholder="Your phone number" required>
+      </div>
+
+      <div class="form-group">
+        <label for="service">Service Needed</label>
+        <select id="service" name="service" required>
+          <option value="">Select a service</option>
+          <option>Kitchen Renovation</option>
+          <option>Bathroom Renovation</option>
+          <option>Home Renovation</option>
+          <option>Construction</option>
+          <option>Interior Improvements</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" name="date" required>
+      </div>
+
+      <div class="form-group">
+        <label for="time">Preferred Time</label>
+        <select id="time" name="time" required>
+          <option value="">Select a time</option>
+          <option>9:00 AM</option>
+          <option>10:00 AM</option>
+          <option>11:00 AM</option>
+          <option>1:00 PM</option>
+          <option>2:00 PM</option>
+          <option>3:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="details">Tell Us About Your Project</label>
+        <textarea id="details" name="details" placeholder="Briefly describe your project..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn">Request Consultation</button>
+
+    </form>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-title">
+      <h2>Let's Talk About Your Project</h2>
+      <p>Ready to transform your space? Get in touch with BrightHome today.</p>
+    </div>
+
+    <p>📧 hello@brighthomerenovation.com</p>
+    <p>📞 +63 900 000 0000</p>
+    <p>📍 Batangas, Philippines</p>
+
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 BrightHome Renovation Services. Mock Portfolio Project.</p>
+</footer>
+
+</body>
+</html>
